@@ -1,0 +1,54 @@
+/* Hanya pantau src: file .pgdata dan public/uploads yang berubah memicu kompilasi ulang saat dev. */
+@import "tailwindcss" source("..");
+
+@theme inline {
+  --color-latar: #0F172A;
+  --color-permukaan: #1E293B;
+  --color-garis: #334155;
+  --color-garis-input: #64748B;
+  --color-teks: #94A3B8;
+  --color-teks-kuat: #E2E8F0;
+  --color-aksen: #5EEAD4;
+  --color-danger: #F87171;
+  --radius-base: 8px;
+  --font-heading: var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-aksen);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility tombol {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-base px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:h-10;
+}
+@utility tombol-utama {
+  @apply bg-aksen text-latar hover:bg-aksen/85;
+}
+@utility tombol-kedua {
+  @apply bg-permukaan text-teks-kuat hover:bg-garis;
+}
+@utility tombol-bahaya {
+  @apply bg-danger text-latar hover:bg-danger/85;
+}
+@utility tautan {
+  @apply text-aksen underline-offset-4 hover:underline;
+}
