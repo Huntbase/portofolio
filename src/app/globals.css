@@ -52,3 +52,28 @@
 @utility tautan {
   @apply text-aksen underline-offset-4 hover:underline;
 }
+
+/* Gerak: mati total kalau pengunjung memilih "kurangi gerakan", dan tidak ikut saat dicetak. */
+@keyframes naik {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+/* Sekali saat halaman dibuka. */
+@utility muncul {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: naik 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+/* Saat digulir ke layar. Browser yang belum mendukung langsung menampilkan isinya.
+   Jangan pasang di elemen ber-id tujuan menu: posisinya bergeser, gulirnya jadi meleset. */
+@utility timbul {
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      animation: naik linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}

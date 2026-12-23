@@ -47,7 +47,7 @@ export function DetailKarya({ id }: { id: string }) {
     );
   }
   return (
-    <article>
+    <article className="muncul">
       <h1 className="text-3xl leading-10 font-bold tracking-tight md:text-4xl md:leading-[44px]">{karya.title}</h1>
       <div className="mt-2 mb-8 flex flex-wrap gap-x-6 gap-y-1 text-sm text-teks">
         {karya.context && <span>{karya.context}</span>}

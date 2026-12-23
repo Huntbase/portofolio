@@ -18,8 +18,8 @@ export default async function Beranda() {
   const karya = await daftarKarya();
   return (
     <div className="mx-auto max-w-[1200px] px-4 md:px-8 lg:grid lg:grid-cols-[360px_1fr] lg:gap-16">
-      <header className="flex flex-col gap-8 pt-12 lg:sticky lg:top-0 lg:h-dvh lg:justify-between lg:overflow-y-auto lg:py-12">
-        <div>
+      <header className="flex flex-col gap-8 pt-12 lg:sticky lg:top-0 lg:h-dvh lg:justify-between lg:overflow-y-auto lg:pb-8">
+        <div className="muncul">
           <h1 className="text-4xl leading-[44px] font-bold tracking-tight">{profil.nama}</h1>
           <p className="mt-3 text-[22px] leading-[30px] font-semibold">{profil.peran}</p>
           <p className="mt-3 text-teks">{profil.judul}</p>
@@ -27,8 +27,10 @@ export default async function Beranda() {
             Lihat Karya
           </a>
         </div>
-        <NavBagian bagian={bagian} />
-        <div>
+        <div className="muncul hidden [animation-delay:120ms] lg:block">
+          <NavBagian bagian={bagian} />
+        </div>
+        <div className="muncul [animation-delay:240ms]">
           <p className="mb-4 font-medium">{profil.ajakan}</p>
           <Kontak />
         </div>
@@ -44,7 +46,7 @@ export default async function Beranda() {
           <h2 className={h2}>Pengalaman dan Pendidikan</h2>
           <ol className="space-y-8">
             {profil.pengalaman.map((p) => (
-              <li key={p.judul} className="gap-6 sm:grid sm:grid-cols-[160px_1fr]">
+              <li key={p.judul} className="timbul gap-6 sm:grid sm:grid-cols-[160px_1fr]">
                 <p className="text-sm leading-6 text-teks">{p.waktu}</p>
                 <div>
                   <h3 className="font-semibold">{p.judul}</h3>
@@ -67,7 +69,7 @@ export default async function Beranda() {
 
         <section id="skill" className="scroll-mt-12">
           <h2 className={h2}>Skill</h2>
-          <dl className="divide-y divide-garis border-y border-garis">
+          <dl className="timbul divide-y divide-garis border-y border-garis">
             {profil.skill.map((s) => (
               <div key={s.nama} className="gap-6 py-4 sm:grid sm:grid-cols-[120px_1fr]">
                 <dt className="font-semibold">{s.nama}</dt>

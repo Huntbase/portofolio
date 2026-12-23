@@ -2,7 +2,7 @@
 export const profil = {
   nama: "Benediktus Mikael Auwdinata",
   peran: "Web Developer",
-  judul: "Membangun sistem backend yang jelas alurnya, bukan sekadar CRUD.",
+  judul: "Saya membangun aplikasi web untuk pekerjaan nyata: data pasar, stok gudang, dan pembukuan usaha.",
   bio: "Lulusan S1 Sistem Informasi IBI Kesatuan Bogor. Membangun sendiri sistem pendataan 535 pasar yang dipakai Dinas Koperasi dan UMKM Kota Bogor. Fokus pada arsitektur workflow, kontrol akses, dan integrasi API.",
   pengalaman: [
     {

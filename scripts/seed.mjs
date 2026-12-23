@@ -1,8 +1,18 @@
-// Isi awal galeri dari situs lama. Dilewati bila galeri sudah berisi.
+// Isi awal galeri. Dilewati bila galeri sudah berisi.
 import { pool } from "./koneksi.mjs";
 
 const gh = "https://github.com/Huntbase/";
 const karya = [
+  {
+    title: "Pembukuan Bengkel",
+    context: "Proyek pribadi",
+    description:
+      "Aplikasi pembukuan bengkel motor: nota servis, antrean, stok sparepart, kas dan bank, sampai laporan laba rugi. Admin dan Kasir punya hak akses berbeda yang ditegakkan langsung di database, setiap perubahan tercatat di audit log, dan stok tetap benar saat dua perangkat menjual bersamaan. Aturan database dijaga oleh 89 uji otomatis.",
+    stack: ["JavaScript", "PostgreSQL", "Supabase"],
+    status: "Live, perlu login",
+    demo_url: "https://bukubengkel.netlify.app/",
+    image_url: "/karya/pembukuan-bengkel.png",
+  },
   {
     title: "Pasar Lokal",
     context: "Magang, Dinas Koperasi & UMKM Kota Bogor",
@@ -13,6 +23,15 @@ const karya = [
     demo_url: "https://pasarlokal.netlify.app/",
     source_url: gh + "Pasar-Lokal",
     image_url: "/karya/pasar-lokal.png",
+  },
+  {
+    title: "Kas Bengkel",
+    context: "Proyek pribadi",
+    description:
+      "Versi HP yang sederhana untuk pemilik bengkel kecil, dengan huruf dan tombol besar agar mudah dipakai orang tua. Mencatat uang masuk dan keluar, stok, serta untung per bulan. Catatan tetap bisa dibuat tanpa internet dan terkirim sendiri saat tersambung lagi.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
+    status: "Tanpa demo publik",
+    image_url: "/karya/kas-bengkel.png",
   },
   {
     title: "Warehouse Management System",
@@ -55,7 +74,7 @@ if (rows[0].n > 0) {
     await pool.query(
       `insert into projects (title, context, description, stack, status, demo_url, source_url, image_url, created_at)
        values ($1,$2,$3,$4,$5,$6,$7,$8, now() - make_interval(mins => $9))`,
-      [k.title, k.context, k.description, k.stack, k.status, k.demo_url ?? null, k.source_url, k.image_url, i],
+      [k.title, k.context, k.description, k.stack, k.status, k.demo_url ?? null, k.source_url ?? null, k.image_url, i],
     );
   }
   console.log(`${karya.length} karya ditambahkan.`);
