@@ -1,5 +1,7 @@
 # Portofolio pribadi
 
+[![Uji](https://github.com/Huntbase/portofolio/actions/workflows/uji.yml/badge.svg)](https://github.com/Huntbase/portofolio/actions/workflows/uji.yml)
+
 Next.js 15, PostgreSQL, Tailwind CSS. Kebutuhan ada di `docs/PRD.md`, aturan tampilan di `docs/design.md`.
 
 ## Menjalankan di komputer
@@ -23,4 +25,3 @@ Butuh Node.js 20+ dan PostgreSQL (`initdb` dan `pg_ctl` ada di PATH).
 1. Buat database PostgreSQL dan Blob store (akses publik) di Vercel.
 2. Isi environment variable `DATABASE_URL`, `SESSION_SECRET`, dan `BLOB_READ_WRITE_TOKEN`.
 3. Jalankan `migrate`, `seed`, dan `admin` sekali dengan `DATABASE_URL` milik hosting.
-4. Root Directory proyek: `portofolio`.
